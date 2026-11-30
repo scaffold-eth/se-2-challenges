@@ -48,7 +48,7 @@ Oracles are bridges between blockchains and the external world. They solve a fun
 
 Before you begin, you need to install the following tools:
 
-- [Node (>= v18.18)](https://nodejs.org/en/download/)
+- [Node (>= v22.13.0)](https://nodejs.org/en/download/)
 - Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
 - [Git](https://git-scm.com/downloads)
 - [Foundry](https://book.getfoundry.sh/getting-started/installation) (only if choosing Foundry as your solidity framework)
@@ -57,7 +57,7 @@ Before you begin, you need to install the following tools:
 
 ```sh
 
-npx create-eth@2.0.24 -e challenge-oracles challenge-oracles
+npx create-eth@2.1.0 -e challenge-oracles challenge-oracles
 
 cd challenge-oracles
 
