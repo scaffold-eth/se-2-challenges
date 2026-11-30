@@ -50,7 +50,7 @@ An app where anyone can create a **Yes/No question**, and registered voters can 
 
 Before you begin, you need to install the following tools:
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
+- [Node (>= v22.13.0)](https://nodejs.org/en/download/)
 - [Yarn (v2+)](https://yarnpkg.com/getting-started/install)
 - [Git](https://git-scm.com/downloads)
 - [Nargo](https://noir-lang.org/docs/getting_started/quick_start#installation) (v1.0.0-beta.3)
@@ -94,7 +94,7 @@ If you are using vscode you may want to install the [Noir Language Support](http
 Then download the challenge to your computer and install dependencies by running:
 
 \`\`\`javascript
-npx create-eth@2.0.24 -e scaffold-eth/se-2-challenges:challenge-zk-voting challenge-zk-voting
+npx create-eth@2.1.0 -e scaffold-eth/se-2-challenges:challenge-zk-voting challenge-zk-voting
 cd challenge-zk-voting
 \`\`\`
 
