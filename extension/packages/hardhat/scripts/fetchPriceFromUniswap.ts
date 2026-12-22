@@ -49,7 +49,7 @@ const DAI_ADDRESS = "0x6B175474E89094C44Da98b954EedeAC495271d0F" as const;
 const WETH_ADDRESS = "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" as const;
 const UNISWAP_V2_FACTORY = "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f" as const;
 
-const providerApiKey = process.env.ALCHEMY_API_KEY || "IZYEU2cWBgnFmgiTAgpWD";
+const providerApiKey = process.env.ALCHEMY_API_KEY || "alch_POFG1pxL3l8M1WB7WHNS-";
 const MAINNET_RPC = `https://eth-mainnet.g.alchemy.com/v2/${providerApiKey}`;
 
 export const fetchPriceFromUniswap = async (): Promise<bigint> => {
