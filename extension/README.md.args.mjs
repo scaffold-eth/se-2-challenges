@@ -1998,17 +1998,17 @@ Each oracle design solves different problems:
 
 🎉 Well done on building the optimistic oracle system! Now, let's get it on a public testnet.
 
-${solidityFramework === "hardhat" ? `📡 Edit the \`defaultNetwork\` to [your choice of public EVM networks](https://ethereum.org/en/developers/docs/networks/) in \`packages/hardhat/hardhat.config.ts\` (e.g., \`sepolia\`).` : `📡 Deploy to a public testnet.`}
+📡 Deploy to a public testnet. We recommend \`sepolia\` or \`optimismSepolia\`.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\`. This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.${solidityFramework === "hardhat" ? `
+
+> 💡 The key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with \`yarn account\`.` : ""}
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your **deployer address** with your wallet, or get it from a public faucet of your chosen network.
 
-${solidityFramework === "hardhat" ? `🚀 Run \`yarn deploy\` to deploy your optimistic oracle contracts to a public network (selected in \`hardhat.config.ts\`)
-
-> 💬 Hint: You can set the \`defaultNetwork\` in \`hardhat.config.ts\` to \`sepolia\` **OR** you can \`yarn deploy --network sepolia\`.` : `🚀 Run \`yarn deploy --network sepolia\` to deploy your optimistic oracle contracts to Sepolia testnet.`}
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
 
 ---
 
