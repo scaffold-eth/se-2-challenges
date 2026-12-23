@@ -56,7 +56,7 @@ Before you begin, you need to install the following tools:
 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@2.1.0 -e challenge-tokenization challenge-tokenization
+npx create-eth@3.0.1 -e challenge-tokenization challenge-tokenization
 ```
 
 > When prompted, choose your preferred Solidity framework: **Hardhat** or **Foundry**.
@@ -226,7 +226,9 @@ yarn test
 
 🛰 Ready to go public (on testnet)? Let's ship it.
 
-🔐 Generate a deployer address with `yarn generate`. This creates a fresh deployer and stores the mnemonic locally. You will be prompted to enter a password, which will be used to encrypt your private key. **Make sure to remember this password, as you'll need it for future deployments and account queries.**
+🔐 Generate a **deployer address** with `yarn generate`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run `yarn account`.
+
+> 💡 Hardhat only: the key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with `yarn account`.
 
 > This local account deploys your contracts(no need to paste personal private keys).
 
@@ -242,26 +244,7 @@ yarn test
 
 > ⚔️ Side Quest: Keep a 🧑‍🎤 [punkwallet.io](https://punkwallet.io) on your phone's home screen and keep it loaded with testnet eth. 🧙‍♂️ You'll look like a wizard when you can fund your deployer address from your phone in seconds.
 
-🚀 Deploy your NFT smart contract with `yarn deploy`.
-
-<Tabs>
-<Tab label="Hardhat">
-
-**Hardhat**
-
-> 💬 Hint: You can set the `defaultNetwork` in `hardhat.config.ts` to `sepolia` and run `yarn deploy` **OR** you can `yarn deploy --network sepolia`.
-
-![chall-0-hardhat-config](https://github.com/scaffold-eth/se-2-challenges/assets/55535804/f94b47d8-aa51-46eb-9c9e-7536559a5d45)
-
-</Tab>
-<Tab label="Foundry">
-
-**Foundry**
-
-> 💬 Hint: Use `yarn deploy --network sepolia`.
-
-</Tab>
-</Tabs>
+🚀 Run `yarn deploy --network sepolia` to deploy your smart contract to a public testnet.
 
 ---
 

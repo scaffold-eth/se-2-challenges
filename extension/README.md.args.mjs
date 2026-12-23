@@ -175,7 +175,9 @@ yarn test
 
 🛰 Ready to go public (on testnet)? Let's ship it.
 
-🔐 Generate a deployer address with \`yarn generate\`. This creates a unique deployer address and saves the mnemonic locally. You will be prompted to enter a password, which will be used to encrypt your private key. **Make sure to remember this password, as you'll need it for future deployments and account queries.**
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.${solidityFramework === "hardhat" ? `
+
+> 💡 The key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with \`yarn account\`.` : ""}
 
 > This local account will deploy your contracts, allowing you to avoid entering a personal private key.
 
@@ -191,11 +193,7 @@ yarn test
 
 > ⚔️ Side Quest: Keep a 🧑‍🎤 [punkwallet.io](https://punkwallet.io) on your phone's home screen and keep it loaded with testnet eth. 🧙‍♂️ You'll look like a wizard when you can fund your deployer address from your phone in seconds.
 
-🚀 Deploy your NFT smart contract with \`yarn deploy\`.
-
-${solidityFramework === "hardhat" ? `> 💬 Hint: You can set the \`defaultNetwork\` in \`hardhat.config.ts\` to \`sepolia\` and run \`yarn deploy\` **OR** you can \`yarn deploy --network sepolia\`.
-
-![chall-0-hardhat-config](https://github.com/scaffold-eth/se-2-challenges/assets/55535804/f94b47d8-aa51-46eb-9c9e-7536559a5d45)` : `> 💬 Hint: Use \`yarn deploy --network sepolia\`.`}
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contract to a public testnet.
 
 ---
 
