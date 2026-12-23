@@ -1065,21 +1065,17 @@ function setBorrowRate(uint256 newRate) external onlyRateController {
 
 Well done on building a stablecoin engine! Now, let's get it on a public testnet.
 
-${solidityFramework === "hardhat"
-  ? `📡 Edit the \`defaultNetwork\` to [your choice of public EVM networks](https://ethereum.org/en/developers/docs/networks/) in \`packages/hardhat/hardhat.config.ts\` (e.g., \`sepolia\`).`
-  : `📡 Deploy to a public testnet using the \`--network\` flag:`}
+📡 Choose [your preferred public EVM network](https://ethereum.org/en/developers/docs/networks/) for deployment.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\`. This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.${solidityFramework === "hardhat" ? `
+
+> 💡 The key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with \`yarn account\`.` : ""}
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your **deployer address** with your wallet, or get it from a public faucet of your chosen network.
 
-🚀 Run \`yarn deploy\` to deploy your smart contract to a public network${solidityFramework === "hardhat" ? ` (selected in \`hardhat.config.ts\`)` : ``}
-
-${solidityFramework === "hardhat"
-  ? `> 💬 Hint: You can set the \`defaultNetwork\` in \`hardhat.config.ts\` to \`sepolia\` **OR** you can \`yarn deploy --network sepolia\`.`
-  : `> 💬 Hint: Run \`yarn deploy --network sepolia\` to deploy to Sepolia testnet.`}
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
 
 ---
 
