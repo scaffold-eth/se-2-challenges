@@ -1487,9 +1487,11 @@ Congratulations you finished successfully the implementation 🎉🎉🎉
 
 ## Checkpoint 10: 💾 Deploy your contracts! 🛰
 
-${solidityFramework === "hardhat" ? '📡 Edit the \\`defaultNetwork\\` to [your choice of **Sepolia or Optimism Sepolia** in \\`packages/hardhat/hardhat.config.ts\\`' : '📡 Choose your target network (**Sepolia or Optimism Sepolia**)'}
+📡 Choose your target network (**Sepolia or Optimism Sepolia**)
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\` This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.${solidityFramework === "hardhat" ? `
+
+> 💡 The key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with \`yarn account\`.` : ""}
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
@@ -1497,7 +1499,9 @@ ${solidityFramework === "hardhat" ? '📡 Edit the \\`defaultNetwork\\` to [your
 
 > 🚨🚨 **!!!Warning!!!** Before deploying, make sure to adjust the ETH amount in the constructor to suit your preferences. By default, the contract deploys with **1 ETH** and sets the token value to **0.01 ETH**. You might want to change this, for example, to **0.1 ETH** and **0.001 ETH,** depending on how much ETH you're willing to allocate. 🚨🚨
 
-${solidityFramework === "hardhat" ? '🚀 Run \\`yarn deploy\\` to deploy your smart contract to a public network (selected in \\`hardhat.config.ts\\`)\n\n> 💬 Hint: You can set the \\`defaultNetwork\\` in \\`hardhat.config.ts\\` to \\`sepolia\\` or \\`optimismSepolia\\` OR you can \\`yarn deploy --network sepolia\\` or \\`yarn deploy --network optimismSepolia\\`.' : '🚀 Run \\`yarn deploy --network sepolia\\` (or \\`yarn deploy --network optimismSepolia\\`) to deploy your smart contracts.\n\n> 💬 Hint: Foundry uses \\`forge script\\` under the hood. The \\`yarn deploy\\` command handles this for you.'}
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
+
+> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\`.
 
 💻 View your front-end at [http://localhost:3000](http://localhost:3000/) and verify you see the correct network.
 

@@ -80,7 +80,7 @@ Before you begin, you need to install the following tools:
 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@2.1.0 -e challenge-prediction-markets challenge-prediction-markets
+npx create-eth@3.0.1 -e challenge-prediction-markets challenge-prediction-markets
 cd challenge-prediction-markets
 ```
 
@@ -1627,20 +1627,11 @@ You’ve now built the full loop: provide liquidity, trade shares, resolve the m
 
 ## Checkpoint 10: 💾 Deploy your contracts! 🛰
 
-<Tabs>
-<Tab label="Hardhat">
-
-📡 Edit the `defaultNetwork` to your choice of **Sepolia or Optimism Sepolia** in `packages/hardhat/hardhat.config.ts`
-
-</Tab>
-<Tab label="Foundry">
-
 📡 Choose your target network (**Sepolia or Optimism Sepolia**)
 
-</Tab>
-</Tabs>
+🔐 Generate a **deployer address** with `yarn generate`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run `yarn account`.
 
-🔐 You will need to generate a **deployer address** using `yarn generate` This creates a mnemonic and saves it locally.
+> 💡 Hardhat only: the key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with `yarn account`.
 
 👩‍🚀 Use `yarn account` to view your deployer account balances.
 
@@ -1648,22 +1639,9 @@ You’ve now built the full loop: provide liquidity, trade shares, resolve the m
 
 > 🚨🚨 **!!!Warning!!!** Before deploying, make sure to adjust the ETH amount in the constructor to suit your preferences. By default, the contract deploys with **1 ETH** and sets the token value to **0.01 ETH**. You might want to change this, for example, to **0.1 ETH** and **0.001 ETH,** depending on how much ETH you're willing to allocate. 🚨🚨
 
-<Tabs>
-<Tab label="Hardhat">
+🚀 Run `yarn deploy --network sepolia` to deploy your smart contracts to a public testnet.
 
-🚀 Run `yarn deploy` to deploy your smart contract to a public network (selected in `hardhat.config.ts`)
-
-> 💬 Hint: You can set the `defaultNetwork` in `hardhat.config.ts` to `sepolia` or `optimismSepolia` OR you can `yarn deploy --network sepolia` or `yarn deploy --network optimismSepolia`.
-
-</Tab>
-<Tab label="Foundry">
-
-🚀 Run `yarn deploy --network sepolia` (or `yarn deploy --network optimismSepolia`) to deploy your smart contracts.
-
-> 💬 Hint: Foundry uses `forge script` under the hood. The `yarn deploy` command handles this for you.
-
-</Tab>
-</Tabs>
+> 💬 Hint: You can also use `yarn deploy --network optimismSepolia`.
 
 💻 View your front-end at [http://localhost:3000](http://localhost:3000/) and verify you see the correct network.
 

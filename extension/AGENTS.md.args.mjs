@@ -252,13 +252,12 @@ Run with \`${solidityFramework === "hardhat" ? 'yarn test` for all or `yarn test
 ## Deployment Checklist (Testnet)
 
 1. Adjust ETH amounts in \`${solidityFramework === "hardhat" ? "00_deploy_your_contract.ts" : "DeployPredictionMarket.s.sol"}\` (default: 1 ETH initial liquidity, 0.01 ETH token value)
-2. ${solidityFramework === "hardhat" ? "Set `defaultNetwork` to `sepolia` in `packages/hardhat/hardhat.config.ts` (or use `--network sepolia`)" : "Use `--network sepolia` flag when deploying"}
-3. ${solidityFramework === "hardhat" ? "`yarn generate` to create deployer account" : "`yarn generate` to create deployer account"}
-4. Fund deployer with testnet ETH from a faucet
-5. \`yarn deploy\` to deploy contracts
-6. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
-7. \`yarn vercel\` to deploy frontend
-8. \`yarn verify --network sepolia\` to verify contracts on Etherscan
+2. ${solidityFramework === "hardhat" ? "`yarn generate` to create deployer account" : "`yarn generate` to create deployer account"}
+3. Fund deployer with testnet ETH from a faucet
+4. \`yarn deploy --network sepolia\` to deploy contracts
+5. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
+6. \`yarn vercel\` to deploy frontend
+7. \`yarn verify --network sepolia\` to verify contracts on Etherscan
 
 ## Code Style
 
