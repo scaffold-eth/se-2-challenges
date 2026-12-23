@@ -10,7 +10,7 @@ import { parseEther } from "viem";
  * should have sufficient balance to pay for the gas fees for contract creation.
  *
  * You can generate a random account with `yarn generate` or `yarn account:import` to import your
- * existing PK which will fill DEPLOYER_PRIVATE_KEY_ENCRYPTED in the .env file (used in hardhat.config.ts).
+ * existing PK. The key is stored encrypted in Hardhat's keystore (used in hardhat.config.ts).
  * Run `yarn account` to check the deployer balance on every network.
  */
 export default deployScript(
