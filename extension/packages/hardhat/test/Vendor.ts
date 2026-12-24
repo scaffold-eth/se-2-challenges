@@ -1,5 +1,5 @@
 //
-// this script executes when you run 'yarn harhat:test'
+// this script executes when you run 'yarn hardhat:test'
 //
 
 import { network } from "hardhat";

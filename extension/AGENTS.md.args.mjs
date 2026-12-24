@@ -65,7 +65,7 @@ yarn deploy         # Deploy contracts to local network
 yarn start          # Start Next.js frontend at http://localhost:3000
 
 # Redeploy fresh (useful after contract changes)
-yarn deploy --reset
+yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}
 
 # Testing (checkpoint-based)
 yarn test                       # Run all challenge tests
@@ -205,7 +205,7 @@ Run with \`yarn test\` for all or \`yarn test ${solidityFramework === "foundry" 
 
 1. \`yarn generate\` to create deployer account
 2. Fund deployer with testnet ETH from a faucet
-3. ${solidityFramework === "hardhat" ? `Set \`defaultNetwork\` to \`sepolia\` in \`packages/hardhat/hardhat.config.ts\` and run \`yarn deploy\`, or use \`yarn deploy --network sepolia\`` : `\`yarn deploy --network sepolia\``}
+3. \`yarn deploy --network sepolia\`
 4. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
 5. \`yarn vercel\` to deploy frontend
 6. \`yarn verify --network sepolia\` to verify contract(s) on Etherscan
