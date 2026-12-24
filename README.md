@@ -48,7 +48,7 @@ Deploy your contracts to a testnet then build and upload your app to a public we
 📥 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@3.0.1 -e challenge-stablecoins challenge-stablecoins
+npx create-eth@3.0.2 -e challenge-stablecoins challenge-stablecoins
 cd challenge-stablecoins
 ```
 
