@@ -75,7 +75,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkpoint4"  # Test receive function
 
 # Redeploy fresh (resets deadline timer)
-yarn deploy --reset
+yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}
 
 # Deploy to testnet (requires interactive password prompt, cannot be run by agents)
 yarn deploy --network sepolia
@@ -162,7 +162,7 @@ Use the correct hook names: \`useScaffoldReadContract\`, \`useScaffoldWriteContr
 - **Next.js App Router** (not Pages Router) - pages are at \`app/<route>/page.tsx\`
 - **Import alias**: use \`~~\` for nextjs package imports (e.g., \`import { ... } from "~~/hooks/scaffold-eth"\`)
 - After \`yarn deploy\`, contract ABIs auto-generate to \`packages/nextjs/contracts/deployedContracts.ts\`
-- \`yarn deploy --reset\` is useful to reset the 30-second deadline timer during development
+- \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` is useful to reset the 30-second deadline timer during development
 - Use \`console.log()\` in Solidity for debugging (output appears in \`yarn chain\` terminal)
 
 ## Testing
@@ -200,7 +200,7 @@ Run \`yarn test\` for all or \`yarn test ${solidityFramework === "foundry" ? '--
 - The \`contribute()\` function must be \`payable\`
 - Use custom errors (gas efficient) instead of \`require\` with string messages
 - Zero out balances BEFORE sending ETH in \`withdraw()\` (checks-effects-interactions pattern)
-- \`yarn deploy --reset\` resets the deadline; regular \`yarn deploy\` only redeploys if contract changed
+- ${solidityFramework === "hardhat" ? `\`yarn deploy --reset\` resets the deadline; regular \`yarn deploy\` only redeploys if contract changed` : `Every \`yarn deploy\` redeploys all contracts and resets the deadline`}
 - If using named event params, update \`contributions/page.tsx\` to match
 - Solidity version must stay \`0.8.20\`, do not change it
 

@@ -36,7 +36,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 🔏 Now you are ready to edit your smart contract \`CrowdFund.sol\` in \`packages/${solidityFramework}/contracts\`
 
@@ -336,7 +336,7 @@ function timeLeft() public view returns (uint256) {
 </details>
 </details>
 
-> 👩‍💻 You can call \`yarn deploy --reset\` any time you want a fresh contract, it will get redeployed even if there are no changes on it.
+> 👩‍💻 You can call \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` any time you want a fresh contract, it will get redeployed even if there are no changes on it.
 > You may need it when you want to reload the _"Time Left"_ of your tests.
 
 ### Try it out
