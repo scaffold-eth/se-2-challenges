@@ -36,7 +36,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 🔏 Now you are ready to edit your smart contract \`CrowdFund.sol\` in \`packages/${solidityFramework}/contracts\`
 
@@ -336,7 +336,7 @@ function timeLeft() public view returns (uint256) {
 </details>
 </details>
 
-> 👩‍💻 You can call \`yarn deploy --reset\` any time you want a fresh contract, it will get redeployed even if there are no changes on it.
+> 👩‍💻 You can call \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` any time you want a fresh contract, it will get redeployed even if there are no changes on it.
 > You may need it when you want to reload the _"Time Left"_ of your tests.
 
 ### Try it out
@@ -453,11 +453,11 @@ function execute() public notCompleted {
 
 ## Checkpoint 5: 💾 Deploy your contract! 🛰
 
-${solidityFramework === "hardhat"
-  ? `📡 Edit the \`defaultNetwork\` in \`hardhat.config.ts\` to match the name of one of testnets from the \`networks\` object. We recommend to use \`"sepolia"\` or \`"optimismSepolia"\``
-  : `📡 You can deploy to a testnet by passing the network flag. We recommend \`"sepolia"\` or \`"optimismSepolia"\``}
+📡 Deploy to a public testnet. We recommend \`sepolia\` or \`optimismSepolia\`.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\` This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with \`yarn account\`.
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
@@ -465,11 +465,9 @@ ${solidityFramework === "hardhat"
 
 > 📝 If you plan on testing your challenge on the live network don't forget to set your \`deadline\` to a nice amount of time such as \`block.timestamp + 2 hours\`
 
-🚀 Run \`yarn deploy${solidityFramework === "foundry" ? " --network sepolia" : ""}\` to deploy your smart contract to a public network${solidityFramework === "hardhat" ? " (selected in \\`hardhat.config.ts\\`)" : ""}.
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contract to a public testnet.
 
-${solidityFramework === "hardhat"
-  ? `> 💬 Hint: Instead of editing \`hardhat.config.ts\` you can just add a network flag to the deploy command like this: \`yarn deploy --network sepolia\` or \`yarn deploy --network optimismSepolia\``
-  : `> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\` to deploy to OP Sepolia.`}
+> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\`.
 
 ![allContributions-blockFrom](https://github.com/user-attachments/assets/e544a9b4-1bb9-4b0a-8729-d57d0b9869cf)
 

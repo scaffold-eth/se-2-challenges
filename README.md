@@ -22,7 +22,7 @@ Before you begin, you need to install the following tools:
 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@2.1.0 -e challenge-crowdfunding challenge-crowdfunding
+npx create-eth@3.0.2 -e challenge-crowdfunding challenge-crowdfunding
 ```
 
 > When prompted, choose your preferred Solidity framework: **Hardhat** or **Foundry**.
@@ -55,7 +55,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. Run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. On Hardhat, run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged. On Foundry, `yarn deploy` always does a fresh deploy, so skip `--reset` everywhere in this challenge.
 
 🔏 Now you are ready to edit your smart contract `CrowdFund.sol` in your contracts directory
 
@@ -551,7 +551,9 @@ function execute() public notCompleted {
 
 ## Checkpoint 5: 💾 Deploy your contract! 🛰
 
-🔐 You will need to generate a **deployer address** using `yarn generate` This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with `yarn generate`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run `yarn account`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with `yarn account`.
 
 👩‍🚀 Use `yarn account` to view your deployer account balances.
 
@@ -559,24 +561,9 @@ function execute() public notCompleted {
 
 > 📝 If you plan on testing your challenge on the live network don't forget to set your `deadline` to a nice amount of time such as `block.timestamp + 2 hours`
 
-🚀 Deploy your smart contract to a public network.
+🚀 Run `yarn deploy --network sepolia` to deploy your smart contract to a public testnet.
 
-<Tabs>
-<Tab label="Hardhat">
-
-**Hardhat**
-
-> 💬 Hint: You can set the `defaultNetwork` in `hardhat.config.ts` to `sepolia` **OR** you can `yarn deploy --network sepolia` or `yarn deploy --network optimismSepolia`.
-
-</Tab>
-<Tab label="Foundry">
-
-**Foundry**
-
-> 💬 Hint: Use `yarn deploy --network sepolia` or `yarn deploy --network optimismSepolia`.
-
-</Tab>
-</Tabs>
+> 💬 Hint: You can also use `yarn deploy --network optimismSepolia`.
 
 ![allContributions-blockFrom](https://github.com/user-attachments/assets/e544a9b4-1bb9-4b0a-8729-d57d0b9869cf)
 
