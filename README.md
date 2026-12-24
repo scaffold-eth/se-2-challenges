@@ -57,7 +57,7 @@ Before you begin, you need to install the following tools:
 
 ```sh
 
-npx create-eth@3.0.1 -e challenge-oracles challenge-oracles
+npx create-eth@3.0.2 -e challenge-oracles challenge-oracles
 
 cd challenge-oracles
 
