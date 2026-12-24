@@ -78,7 +78,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -458,7 +458,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ### Try it out!
 
-🔄 Run \`yarn deploy --reset\` then test the whitelist oracle. Try adding and removing oracles, and observing how the aggregated price changes.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then test the whitelist oracle. Try adding and removing oracles, and observing how the aggregated price changes.
 
 ![WhiteListOracle](https://github.com/user-attachments/assets/1fabc2d8-a1a4-4b0e-b00c-49f3fefec7fc)
 
@@ -1207,7 +1207,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ### Try it out!
 
-🔄 Run \`yarn deploy --reset\` then test the staking oracle. Go to the \`Staking\` page and try registering your own node and reporting prices.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then test the staking oracle. Go to the \`Staking\` page and try registering your own node and reporting prices.
 
 💸 To register a node you need **ORA** to stake. Use the **Buy ORA** widget on the Staking page to swap **0.5 ETH → 100 ORA** (the ORA token has a special buy function so it mints directly when you buy).
 
@@ -1889,7 +1889,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ### Try it out!
 
-🔄 Run \`yarn deploy --reset\` then test the optimistic oracle. Try creating assertions, proposing outcomes, and disputing them.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then test the optimistic oracle. Try creating assertions, proposing outcomes, and disputing them.
 
 🖥️ Go to the Optimistic page to interact with your new protocol
 
@@ -1998,23 +1998,25 @@ Each oracle design solves different problems:
 
 🎉 Well done on building the optimistic oracle system! Now, let's get it on a public testnet.
 
-${solidityFramework === "hardhat" ? `📡 Edit the \`defaultNetwork\` to [your choice of public EVM networks](https://ethereum.org/en/developers/docs/networks/) in \`packages/hardhat/hardhat.config.ts\` (e.g., \`sepolia\`).` : `📡 Deploy to a public testnet.`}
+📡 Deploy to a public testnet. We recommend \`sepolia\` or \`optimismSepolia\`.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\`. This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with \`yarn account\`.
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your **deployer address** with your wallet, or get it from a public faucet of your chosen network.
 
-${solidityFramework === "hardhat" ? `🚀 Run \`yarn deploy\` to deploy your optimistic oracle contracts to a public network (selected in \`hardhat.config.ts\`)
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
 
-> 💬 Hint: You can set the \`defaultNetwork\` in \`hardhat.config.ts\` to \`sepolia\` **OR** you can \`yarn deploy --network sepolia\`.` : `🚀 Run \`yarn deploy --network sepolia\` to deploy your optimistic oracle contracts to Sepolia testnet.`}
+> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\`.
 
 ---
 
 ## Checkpoint 9: 🚢 Ship your frontend! 🚁
 
-✏️ Edit your frontend config in \`packages/nextjs/scaffold.config.ts\` to change the \`targetNetwork\` to \`chains.sepolia\` (or your chosen deployed network).
+✏️ Edit your frontend config in \`packages/nextjs/scaffold.config.ts\` to change the \`targetNetwork\` to \`chains.sepolia\` (or \`chains.optimismSepolia\` if you deployed to OP Sepolia)
 
 💻 View your frontend at http://localhost:3000 and verify you see the correct network.
 
@@ -2049,7 +2051,7 @@ For production-grade applications, it's recommended to obtain your own API keys 
 
 📝 Run the \`yarn verify --network your_network\` command to verify your optimistic oracle contracts on Etherscan 🛰.
 
-👉 Search your deployed optimistic oracle contract addresses on [Sepolia Etherscan](https://sepolia.etherscan.io/) to get the URL you submit to 🏃‍♀️[SpeedrunEthereum.com](https://speedrunethereum.com).
+👉 Search your deployed optimistic oracle contract addresses on [Sepolia Etherscan](https://sepolia.etherscan.io/) (or [Optimism Sepolia Etherscan](https://sepolia-optimism.etherscan.io/) if you deployed to OP Sepolia) to get the URL you submit to 🏃‍♀️[SpeedrunEthereum.com](https://speedrunethereum.com).
 
 ---
 

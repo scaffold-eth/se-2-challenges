@@ -36,6 +36,8 @@ Read the file `.ai/CHALLENGE.yaml` to understand:
 ### Step 1b: Resolve Framework-Specific Fields
 CHALLENGE.yaml `file:` and `test:` fields contain framework-specific values (e.g. `hardhat:` and `foundry:`). Detect which framework this project uses by checking which directory exists (`packages/hardhat/` vs `packages/foundry/`). Use the matching key for all `file:` and `test:` lookups throughout the challenge.
 
+If the project uses Foundry, replace every `yarn deploy --reset` from CHALLENGE.yaml with `yarn deploy`: it always does a fresh deploy, and `--reset` fails there as an unknown argument.
+
 ### Step 2: Apply Setup (if applicable)
 Check if CHALLENGE.yaml has a `setup.template` field:
 

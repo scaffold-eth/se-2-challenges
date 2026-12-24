@@ -3,6 +3,11 @@ import { fetchPriceFromUniswap } from "../scripts/fetchPriceFromUniswap.js";
 
 /**
  * Deploys a WhitelistOracle contract and creates SimpleOracle instances through it.
+ *
+ * On localhost, the deployer is a test account that is already funded.
+ *
+ * To deploy to a live network (e.g. `yarn deploy --network sepolia`), create a deployer account
+ * with `yarn generate`, fund it, and check its balance with `yarn account`.
  */
 export default deployScript(
   async env => {
