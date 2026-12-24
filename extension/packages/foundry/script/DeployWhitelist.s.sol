@@ -5,6 +5,12 @@ import "../contracts/00_Whitelist/WhitelistOracle.sol";
 import "../contracts/00_Whitelist/SimpleOracle.sol";
 import "./DeployHelpers.s.sol";
 
+/**
+ * On localhost, the deployer is a test account that is already funded.
+ *
+ * To deploy to a live network (e.g. `yarn deploy --network sepolia`), create a deployer account
+ * with `yarn generate`, fund it, and check its balance with `yarn account`.
+ */
 contract DeployWhitelist is ScaffoldETHDeploy {
     // Default ETH price (~2000 USD) in 18-decimal format, matching Uniswap price feed format
     uint256 constant DEFAULT_PRICE = 2000 ether;
