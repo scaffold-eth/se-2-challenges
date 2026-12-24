@@ -55,7 +55,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Restart \`yarn chain\` and then rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Restart \`yarn chain\` and then rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -183,7 +183,7 @@ For this challenge we will not focus on the Lending aspect as much as the other 
 </details>
 </details>
 
-🎉 Excellent! Re-deploy your contract with \`yarn deploy --reset\`. We want to do a fresh deploy of all the contracts so that they each have correct constructor parameters. Now try out your methods from the front end and see if you need to make any changes.
+🎉 Excellent! Re-deploy your contract with \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`. We want to do a fresh deploy of all the contracts so that they each have correct constructor parameters. Now try out your methods from the front end and see if you need to make any changes.
 
 > 🧪 Run the tests for this checkpoint: \`${solidityFramework === "hardhat" ? `yarn test --grep "Collateral Operations"` : `yarn test --match-test "test_Collateral_"`}\`
 
@@ -314,7 +314,7 @@ ${solidityFramework === "hardhat" ? `> 💡 Since we added all those complex hel
 
 📢 And finally, emit the \`AssetRepaid\` event.
 
-🔄 Run \`yarn deploy --reset\` so you can play with borrowing and repaying on the front end. You can adjust the price of CORN by pressing the + and - buttons under CORN price in the top right corner. See how your open position's collateral value shifts as the price moves.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` so you can play with borrowing and repaying on the front end. You can adjust the price of CORN by pressing the + and - buttons under CORN price in the top right corner. See how your open position's collateral value shifts as the price moves.
 
 > 🧪 Run the tests for this checkpoint: \`${solidityFramework === "hardhat" ? `yarn test --grep "Borrowing Operations|Repayment Operations"` : `yarn test --match-test "test_(Borrowing|Repayment)_"`}\`
 
@@ -429,7 +429,7 @@ ${solidityFramework === "hardhat" ? `> 💡 Since we added all those complex hel
 
 </details>
 
-🔄 You know the drill. Run \`yarn deploy --reset\` so you can try liquidating on the front end. It may be useful to open a private browser tab and go to \`localhost:3000\` so you can simulate multiple accounts. You can also borrow and then switch wallets and use the swap button in the CORN wallet (on the right side of the screen) to acquire some CORN. Now adjust the price using the price controls in the CORN price module and liquidate the borrower.
+🔄 You know the drill. Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` so you can try liquidating on the front end. It may be useful to open a private browser tab and go to \`localhost:3000\` so you can simulate multiple accounts. You can also borrow and then switch wallets and use the swap button in the CORN wallet (on the right side of the screen) to acquire some CORN. Now adjust the price using the price controls in the CORN price module and liquidate the borrower.
 
 > 🧪 Run the tests for this checkpoint: \`${solidityFramework === "hardhat" ? `yarn test --grep "Liquidation"` : `yarn test --match-test "test_Liquidation_"`}\`
 
@@ -452,7 +452,7 @@ ${solidityFramework === "hardhat" ? `> 💡 Since we added all those complex hel
 
 🎉 Great work! Your contract has all the necessary functionality to help people get CORN loans.
 
-🍨 Now you get to see something real special. Run \`yarn deploy --reset\` as you usually do. Then run:
+🍨 Now you get to see something real special. Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` as you usually do. Then run:
 
 \`\`\`sh
 yarn simulate
@@ -613,7 +613,7 @@ console.logString(string.concat("FlashLoanLiquidator deployed at: ", vm.toString
 
 </details>
 
-🔄 Run \`yarn deploy --reset\`.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`.
 
 📊 Create a debt position that is close to the liquidation line and then increase the price of CORN until the position is liquidatable.
 
@@ -849,23 +849,25 @@ console.logString(string.concat("Leverage deployed at: ", vm.toString(address(le
 
 </details>
 
-🔄 Run \`yarn deploy --reset\` to redeploy your contract and the associated contracts with new constructor parameters.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` to redeploy your contract and the associated contracts with new constructor parameters.
 
 🚀 Try opening a leveraged position in the Debug tab and see how changing the reserve amount affects your tolerance to changes in the market. Leverage is powerful stuff that will blow up in your face if you aren't careful.
 
 ## Checkpoint 7: 💾 Deploy your contracts! 🛰
 
-${solidityFramework === "hardhat" ? `📡 Edit the \`defaultNetwork\` to [your choice of public EVM networks](https://ethereum.org/en/developers/docs/networks/) in \`packages/hardhat/hardhat.config.ts\`` : `📡 Choose [your preferred public EVM network](https://ethereum.org/en/developers/docs/networks/) for deployment.`}
+📡 Choose [your preferred public EVM network](https://ethereum.org/en/developers/docs/networks/) for deployment.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\` This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with \`yarn account\`.
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your **deployer address** with your wallet, or get it from a public faucet of your chosen network.
 
-🚀 Run \`yarn deploy\` to deploy your smart contract to a public network${solidityFramework === "hardhat" ? ` (selected in \`hardhat.config.ts\`)` : ``}
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
 
-${solidityFramework === "hardhat" ? `> 💬 Hint: You can set the \`defaultNetwork\` in \`hardhat.config.ts\` to \`sepolia\` or \`optimismSepolia\` **OR** you can \`yarn deploy --network sepolia\` or \`yarn deploy --network optimismSepolia\`.` : `> 💬 Hint: You can \`yarn deploy --network sepolia\` or \`yarn deploy --network optimismSepolia\`.`}
+> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\`.
 
 ---
 

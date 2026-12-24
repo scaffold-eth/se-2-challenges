@@ -64,7 +64,7 @@ yarn deploy         # Deploy contracts to local network
 yarn start          # Start Next.js frontend at http://localhost:3000
 
 # Redeploy fresh (resets all contracts with new constructor params)
-yarn deploy --reset
+yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}
 
 # Testing
 yarn test           # Run all challenge tests
@@ -223,7 +223,7 @@ Build a \`Leverage\` contract with iterative borrow-swap-deposit loops to maximi
 
 1. \`yarn generate\` to create deployer account
 2. Fund deployer with testnet ETH from a faucet
-3. ${solidityFramework === "hardhat" ? `Set \`defaultNetwork\` to \`sepolia\` in \`packages/hardhat/hardhat.config.ts\` and run \`yarn deploy\`, or use \`yarn deploy --network sepolia\`` : `\`yarn deploy --network sepolia\``}
+3. \`yarn deploy --network sepolia\`
 4. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
 5. \`yarn vercel\` to deploy frontend
 6. \`yarn verify --network sepolia\` to verify contracts on Etherscan
@@ -247,7 +247,7 @@ ${solidityFramework === "hardhat" ? `| \`snake_case\` | Hardhat deploy files (e.
 - Do not allow liquidation on healthy positions (ratio >= 120%)
 - Corn ownership must be transferred to the Lending contract in the deploy script
 - Always approve the Lending contract before calling \`repayCorn\` (ERC-20 \`transferFrom\` pattern)
-- Use \`yarn deploy --reset\` (not just \`yarn deploy\`) to get fresh contracts with correct constructor params
+- Use ${solidityFramework === "hardhat" ? `\`yarn deploy --reset\` (not just \`yarn deploy\`)` : `\`yarn deploy\``} to get fresh contracts with correct constructor params
 
 # Speedrun Ethereum AI-Guided mode
 
