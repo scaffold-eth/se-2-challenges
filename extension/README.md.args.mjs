@@ -1067,9 +1067,9 @@ Well done on building a stablecoin engine! Now, let's get it on a public testnet
 
 📡 Choose [your preferred public EVM network](https://ethereum.org/en/developers/docs/networks/) for deployment.
 
-🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.${solidityFramework === "hardhat" ? `
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.
 
-> 💡 The key is shared by all your Scaffold-ETH 2 Hardhat projects. If you already created one in another challenge, skip this step and check it with \`yarn account\`.` : ""}
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with \`yarn account\`.
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
