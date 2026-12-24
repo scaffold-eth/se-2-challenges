@@ -48,7 +48,7 @@ Deploy your contracts to a testnet then build and upload your app to a public we
 📥 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@2.1.0 -e scaffold-eth/se-2-challenges:challenge-stablecoins challenge-stablecoins
+npx create-eth@3.0.2 -e challenge-stablecoins challenge-stablecoins
 cd challenge-stablecoins
 ```
 
@@ -78,7 +78,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. Run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. On Hardhat, run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged. On Foundry, `yarn deploy` always does a fresh deploy, so skip `--reset` everywhere in this challenge.
 
 ---
 
@@ -1112,45 +1112,25 @@ function setBorrowRate(uint256 newRate) external onlyRateController {
 
 Well done on building a stablecoin engine! Now, let's get it on a public testnet.
 
-<Tabs>
-<Tab label="Hardhat">
+📡 Choose [your preferred public EVM network](https://ethereum.org/en/developers/docs/networks/) for deployment.
 
-📡 Edit the `defaultNetwork` to [your choice of public EVM networks](https://ethereum.org/en/developers/docs/networks/) in `packages/hardhat/hardhat.config.ts` (e.g., `sepolia`).
+🔐 Generate a **deployer address** with `yarn generate`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run `yarn account`.
 
-</Tab>
-<Tab label="Foundry">
-
-📡 Edit the `targetFork` to [your choice of public EVM networks](https://ethereum.org/en/developers/docs/networks/) in `packages/foundry/foundry.toml` (e.g., `sepolia`).
-
-</Tab>
-</Tabs>
-
-🔐 You will need to generate a **deployer address** using `yarn generate`. This creates a mnemonic and saves it locally.
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with `yarn account`.
 
 👩‍🚀 Use `yarn account` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your **deployer address** with your wallet, or get it from a public faucet of your chosen network.
 
-🚀 Run `yarn deploy` to deploy your smart contract to a public network (selected in `hardhat.config.ts`)
+🚀 Run `yarn deploy --network sepolia` to deploy your smart contracts to a public testnet.
 
-<Tabs>
-<Tab label="Hardhat">
-
-> 💬 Hint: You can set the `defaultNetwork` in `hardhat.config.ts` to `sepolia` **OR** you can `yarn deploy --network sepolia`.
-
-</Tab>
-<Tab label="Foundry">
-
-> 💬 Hint: You can set the `targetFork` in `foundry.toml` to `sepolia` **OR** you can `yarn deploy --network sepolia`.
-
-</Tab>
-</Tabs>
+> 💬 Hint: You can also use `yarn deploy --network optimismSepolia`.
 
 ---
 
 ## Checkpoint 12: 🚢 Ship your frontend! 🚁
 
-✏️ Edit your frontend config in `packages/nextjs/scaffold.config.ts` to change the `targetNetwork` to `chains.sepolia` (or your chosen deployed network).
+✏️ Edit your frontend config in `packages/nextjs/scaffold.config.ts` to change the `targetNetwork` to `chains.sepolia` (or `chains.optimismSepolia` if you deployed to OP Sepolia)
 
 💻 View your frontend at http://localhost:3000 and verify you see the correct network.
 
@@ -1198,7 +1178,7 @@ For production-grade applications, it's recommended to obtain your own API keys 
 
 Run the `yarn verify --network your_network` command to verify your contracts on Etherscan 🛰.
 
-👉 Search your deployed `MyUSDEngine` contract address on [Sepolia Etherscan](https://sepolia.etherscan.io/) to get the URL you submit to 🏃‍♀️[SpeedRunEthereum.com](https://speedrunethereum.com).
+👉 Search your deployed `MyUSDEngine` contract address on [Sepolia Etherscan](https://sepolia.etherscan.io/) (or [Optimism Sepolia Etherscan](https://sepolia-optimism.etherscan.io/) if you deployed to OP Sepolia) to get the URL you submit to 🏃‍♀️[SpeedRunEthereum.com](https://speedrunethereum.com).
 
 ---
 
