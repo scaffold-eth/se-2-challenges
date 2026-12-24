@@ -78,7 +78,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -458,7 +458,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ### Try it out!
 
-🔄 Run \`yarn deploy --reset\` then test the whitelist oracle. Try adding and removing oracles, and observing how the aggregated price changes.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then test the whitelist oracle. Try adding and removing oracles, and observing how the aggregated price changes.
 
 ![WhiteListOracle](https://github.com/user-attachments/assets/1fabc2d8-a1a4-4b0e-b00c-49f3fefec7fc)
 
@@ -1207,7 +1207,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ### Try it out!
 
-🔄 Run \`yarn deploy --reset\` then test the staking oracle. Go to the \`Staking\` page and try registering your own node and reporting prices.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then test the staking oracle. Go to the \`Staking\` page and try registering your own node and reporting prices.
 
 💸 To register a node you need **ORA** to stake. Use the **Buy ORA** widget on the Staking page to swap **0.5 ETH → 100 ORA** (the ORA token has a special buy function so it mints directly when you buy).
 
@@ -1889,7 +1889,7 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ### Try it out!
 
-🔄 Run \`yarn deploy --reset\` then test the optimistic oracle. Try creating assertions, proposing outcomes, and disputing them.
+🔄 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then test the optimistic oracle. Try creating assertions, proposing outcomes, and disputing them.
 
 🖥️ Go to the Optimistic page to interact with your new protocol
 
