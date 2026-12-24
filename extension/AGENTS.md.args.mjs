@@ -63,7 +63,7 @@ yarn deploy         # Deploy contracts to local network
 yarn start          # Start Next.js frontend at http://localhost:3000
 
 # Redeploy fresh
-yarn deploy --reset
+yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}
 
 # Testing (checkpoint-based)
 yarn test                       # Run all challenge tests

@@ -59,7 +59,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. Run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. On Hardhat, run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged. On Foundry, `yarn deploy` always does a fresh deploy, so skip `--reset` everywhere in this challenge.
 
 ---
 

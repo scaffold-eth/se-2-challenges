@@ -40,7 +40,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -162,7 +162,7 @@ function riggedRoll() external {
 </details>
 </details>
 
-${solidityFramework === "hardhat" ? `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in the \`01_deploy_riggedRoll.ts\` file in \`packages/hardhat/deploy\` and run \`yarn deploy --reset\`` : `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in \`DeployDiceGame.s.sol\` in \`packages/foundry/script\` and run \`yarn deploy --reset\``}
+${solidityFramework === "hardhat" ? `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in the \`01_deploy_riggedRoll.ts\` file in \`packages/hardhat/deploy\` and run \`yarn deploy --reset\`` : `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in \`DeployDiceGame.s.sol\` in \`packages/foundry/script\` and run \`yarn deploy\``}
 
 💸 You will need to send some funds to your RiggedRoll contract before doing your first roll, you can use the Faucet button at the bottom left of the page.
 
