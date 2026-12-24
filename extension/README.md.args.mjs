@@ -38,7 +38,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -162,7 +162,7 @@ function getLiquidity(address lp) public view returns (uint256 lpLiquidity) {
 
 ${solidityFramework === "hardhat" ? `🧩 Go uncomment the line in \`packages/hardhat/deploy/00_deploy_dex.ts\` that sends 10 BAL to your frontend address (and make sure you paste in your actual frontend address).` : `🧩 Go uncomment the line in \`packages/foundry/script/DeployDEX.s.sol\` that sends 10 BAL to your frontend address (and make sure you paste in your actual frontend address).`}
 
-🔁 Now redeploy (\`yarn deploy --reset\`) and visit \`http://localhost:3000/dex\` and use the \`Balloons\` contract to call \`approve()\` with:
+🔁 Now redeploy (\`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`) and visit \`http://localhost:3000/dex\` and use the \`Balloons\` contract to call \`approve()\` with:
   - spender = DEX address
   - amount = some $BAL (e.g. 5)
 ![balloons-dex-tab](https://github.com/scaffold-eth/se-2-challenges/assets/55535804/710f5c9a-d898-4012-9014-4c46f1de015f)
@@ -498,17 +498,19 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ## Checkpoint 6: 💾 Deploy your contracts! 🛰
 
-${solidityFramework === "hardhat" ? `📡 Edit the \`defaultNetwork\` in \`hardhat.config.ts\` to match the name of one of testnets from the \`networks\` object. We recommend to use \`"sepolia"\` or \`"optimismSepolia"\`` : `📡 Deploy to a testnet using \`yarn deploy --network sepolia\` (or \`--network optimismSepolia\`)`}
+📡 Deploy to a public testnet. We recommend \`sepolia\` or \`optimismSepolia\`.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\` This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with \`yarn account\`.
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your deployer address with your wallet, or get it from a public faucet of your chosen network. You can also request ETH by sending a message with your new deployer address and preferred network in the [challenge Telegram](https://t.me/+_NeUIJ664Tc1MzIx). People are usually more than willing to share.
 
-🚀 Run \`yarn deploy\` to deploy your smart contract to a public network.
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
 
-${solidityFramework === "hardhat" ? `> 💬 Hint: You can set the \`defaultNetwork\` in \`hardhat.config.ts\` to \`sepolia\` and run \`yarn deploy\` **OR** you can \`yarn deploy --network sepolia\`.` : `> 💬 Hint: Use \`yarn deploy --network sepolia\` or \`yarn deploy --network optimismSepolia\`.`}
+> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\`.
 
 ---
 

@@ -24,7 +24,7 @@
 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@2.1.0 -e challenge-dex challenge-dex
+npx create-eth@3.0.2 -e challenge-dex challenge-dex
 ```
 
 > When prompted, choose your preferred Solidity framework: **Hardhat** or **Foundry**.
@@ -57,7 +57,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. Run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. On Hardhat, run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged. On Foundry, `yarn deploy` always does a fresh deploy, so skip `--reset` everywhere in this challenge.
 
 ---
 
@@ -633,30 +633,17 @@ yarn test --match-test "Checkpoint5"
 
 ## Checkpoint 6: 💾 Deploy your contracts! 🛰
 
-🔐 Generate a deployer address with `yarn generate`. This creates a unique deployer address and saves the mnemonic locally.
+🔐 Generate a **deployer address** with `yarn generate`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run `yarn account`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with `yarn account`.
 
 👩‍🚀 Use `yarn account` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your deployer address with your wallet, or get it from a public faucet of your chosen network. You can also request ETH by sending a message with your new deployer address and preferred network in the [challenge Telegram](https://t.me/+_NeUIJ664Tc1MzIx). People are usually more than willing to share.
 
-🚀 Deploy your smart contracts with `yarn deploy`.
+🚀 Run `yarn deploy --network sepolia` to deploy your smart contracts to a public testnet.
 
-<Tabs>
-<Tab label="Hardhat">
-
-**Hardhat**
-
-> 💬 Hint: You can set the `defaultNetwork` in `hardhat.config.ts` to `sepolia` and run `yarn deploy` **OR** you can `yarn deploy --network sepolia`.
-
-</Tab>
-<Tab label="Foundry">
-
-**Foundry**
-
-> 💬 Hint: Use `yarn deploy --network sepolia`.
-
-</Tab>
-</Tabs>
+> 💬 Hint: You can also use `yarn deploy --network optimismSepolia`.
 
 ---
 
