@@ -40,7 +40,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -162,7 +162,7 @@ function riggedRoll() external {
 </details>
 </details>
 
-${solidityFramework === "hardhat" ? `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in the \`01_deploy_riggedRoll.ts\` file in \`packages/hardhat/deploy\` and run \`yarn deploy --reset\`` : `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in \`DeployDiceGame.s.sol\` in \`packages/foundry/script\` and run \`yarn deploy --reset\``}
+${solidityFramework === "hardhat" ? `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in the \`01_deploy_riggedRoll.ts\` file in \`packages/hardhat/deploy\` and run \`yarn deploy --reset\`` : `🚀 To deploy your RiggedRoll contract, uncomment the appropriate lines in \`DeployDiceGame.s.sol\` in \`packages/foundry/script\` and run \`yarn deploy\``}
 
 💸 You will need to send some funds to your RiggedRoll contract before doing your first roll, you can use the Faucet button at the bottom left of the page.
 
@@ -246,17 +246,19 @@ yarn test ${solidityFramework === "foundry" ? '--match-test' : '--grep'} "Checkp
 
 ## Checkpoint 4: 💾 Deploy your contracts! 🛰
 
-${solidityFramework === "hardhat" ? `📡 Edit the \`defaultNetwork\` in \`hardhat.config.ts\` to match the name of one of testnets from the \`networks\` object. We recommend to use \`"sepolia"\` or \`"optimismSepolia"\`` : `📡 Deploy to a testnet using \`yarn deploy --network sepolia\` (or \`--network optimismSepolia\`)`}
+📡 Deploy to a public testnet. We recommend \`sepolia\` or \`optimismSepolia\`.
 
-🔐 You will need to generate a **deployer address** using \`yarn generate\` This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with \`yarn generate\`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run \`yarn account\`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with \`yarn account\`.
 
 👩‍🚀 Use \`yarn account\` to view your deployer account balances.
 
 ⛽️ You will need to send ETH to your deployer address with your wallet, or get it from a public faucet of your chosen network. You can also request ETH by sending a message with your new deployer address and preferred network in the [challenge Telegram](https://t.me/+3StA0aBSArFjNjUx). People are usually more than willing to share.
 
-🚀 Run \`yarn deploy\` to deploy your smart contract to a public network (selected in ${solidityFramework === "hardhat" ? `\`hardhat.config.ts\`` : `the deploy command`})
+🚀 Run \`yarn deploy --network sepolia\` to deploy your smart contracts to a public testnet.
 
-> 💬 Hint: ${solidityFramework === "hardhat" ? `Instead of editing \`hardhat.config.ts\` you can just add a network flag to the deploy command like this: \`yarn deploy --network sepolia\` or \`yarn deploy --network optimismSepolia\`` : `Use \`yarn deploy --network sepolia\` or \`yarn deploy --network optimismSepolia\``}
+> 💬 Hint: You can also use \`yarn deploy --network optimismSepolia\`.
 
 ---
 

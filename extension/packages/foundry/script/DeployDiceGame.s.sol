@@ -5,6 +5,12 @@ import "../contracts/DiceGame.sol";
 import "../contracts/RiggedRoll.sol";
 import "./DeployHelpers.s.sol";
 
+/**
+ * On localhost, the deployer is a test account that is already funded.
+ *
+ * To deploy to a live network (e.g. `yarn deploy --network sepolia`), create a deployer account
+ * with `yarn generate`, fund it, and check its balance with `yarn account`.
+ */
 contract DeployDiceGame is ScaffoldETHDeploy {
     function run() external ScaffoldEthDeployerRunner {
         DiceGame diceGame = new DiceGame{ value: 0.05 ether }();
