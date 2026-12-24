@@ -96,7 +96,7 @@ yarn deploy         # Deploy contracts to local network`}
 yarn start          # Start Next.js frontend at http://localhost:3000
 
 # Redeploy fresh (useful after contract changes)
-yarn deploy --reset
+yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}
 
 # Testing
 yarn test           # Run all challenge tests
@@ -347,16 +347,15 @@ Run with \`yarn test\`. These same tests are used by the SpeedRunEthereum autogr
 1. Compile the Noir circuit with \`nargo compile\` and generate the HonkVerifier contract
 ${isFoundry ? `2. \`yarn generate\` to create deployer account
 3. Fund deployer with testnet ETH from a faucet
-4. \`yarn deploy\` to deploy contracts (HonkVerifier -> Voting)
+4. \`yarn deploy --network sepolia\` to deploy contracts (HonkVerifier -> Voting)
 5. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
 6. \`yarn vercel\` to deploy frontend
-7. \`yarn verify --network sepolia\` to verify contracts on Etherscan` : `2. Set \`defaultNetwork\` to \`sepolia\` in \`packages/hardhat/hardhat.config.ts\` (or use \`--network sepolia\`)
-3. \`yarn generate\` to create deployer account
-4. Fund deployer with testnet ETH from a faucet
-5. \`yarn deploy\` to deploy contracts (PoseidonT3 -> LeanIMT -> HonkVerifier -> Voting)
-6. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
-7. \`yarn vercel\` to deploy frontend
-8. \`yarn verify --network sepolia\` to verify contracts on Etherscan`}
+7. \`yarn verify --network sepolia\` to verify contracts on Etherscan` : `2. \`yarn generate\` to create deployer account
+3. Fund deployer with testnet ETH from a faucet
+4. \`yarn deploy --network sepolia\` to deploy contracts (PoseidonT3 -> LeanIMT -> HonkVerifier -> Voting)
+5. Set \`targetNetwork\` to \`chains.sepolia\` in \`packages/nextjs/scaffold.config.ts\`
+6. \`yarn vercel\` to deploy frontend
+7. \`yarn verify --network sepolia\` to verify contracts on Etherscan`}
 
 ## Code Style
 

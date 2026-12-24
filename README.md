@@ -89,7 +89,7 @@ If you are using vscode you may want to install the [Noir Language Support](http
 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@2.1.0 -e scaffold-eth/se-2-challenges:challenge-zk-voting challenge-zk-voting
+npx create-eth@3.0.2 -e challenge-zk-voting challenge-zk-voting
 cd challenge-zk-voting
 ```
 
@@ -115,7 +115,7 @@ cd challenge-zk-voting
 yarn start
 ```
 
-> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. Run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun `yarn deploy` whenever you want to deploy contract changes to the frontend. On Hardhat, run `yarn deploy --reset` for a completely fresh deploy, even when contracts are unchanged. On Foundry, `yarn deploy` always does a fresh deploy, so skip `--reset` everywhere in this challenge.
 
 ---
 
@@ -1944,7 +1944,9 @@ Configure your keys here:
 
 ### Deploying Your Smart Contracts
 
-🔐 You will need to generate a **deployer address** using `yarn generate`. This creates a mnemonic and saves it locally.
+🔐 Generate a **deployer address** with `yarn generate`. It creates a new private key and stores it encrypted on your computer. Remember the password: you'll need it to deploy and to run `yarn account`.
+
+> 💡 The key is saved on your computer, not in the project. If you already created one in another challenge with the same framework (Hardhat or Foundry), skip this step and check it with `yarn account`.
 
 👩‍🚀 Use `yarn account` to view your deployer account balances.
 
@@ -1958,8 +1960,6 @@ Configure your keys here:
 > 🚨 Don't forget to set the owner address inside the `00_deploy_your_voting_contract.ts`.
 
 🚀 Run `yarn deploy --network sepolia` to deploy your smart contract to Sepolia.
-
-> 💬 Hint: You can set the defaultNetwork in hardhat.config.ts to sepolia OR you can yarn deploy --network sepolia.
 
 </Tab>
 <Tab label="Foundry">
