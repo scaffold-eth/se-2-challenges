@@ -62,7 +62,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -212,7 +212,7 @@ First, users need a way to deposit collateral (ETH) into the system. We also nee
 
 ---
 
-🚀 Go ahead and re-deploy your contracts with \`yarn deploy --reset\` and test your front-end to see if you can add collateral.
+🚀 Go ahead and re-deploy your contracts with \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` and test your front-end to see if you can add collateral.
 
 On the right side of the screen you will see a three icon menu. Hover the top icon to make the collateral menu appear.
 
@@ -536,7 +536,7 @@ Keep in mind, in the absence of decimals we will assume that a borrow rate of 12
 
 ---
 
-🧪 Run \`yarn deploy --reset\` then go test the minting functionality on the front end. After depositing collateral, hover the mint icon and input the amount of MyUSD you would like to mint.
+🧪 Run \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` then go test the minting functionality on the front end. After depositing collateral, hover the mint icon and input the amount of MyUSD you would like to mint.
 
 ![MintOps](https://github.com/user-attachments/assets/71d0467f-9069-4244-9c7b-1d128eb344fb)
 
@@ -594,7 +594,7 @@ Whenever the rate is changed we need to "lock-in" all the interest accrued since
 
 🤡 The funny thing about checking that only the rate controller can change the rate is that *anyone* can use the methods in the \`RateController.sol\` contract! We did this so that you can easily change rates from the frontend without having to authorize a specific account.
 
-🧪 Go try it out on the frontend after redeploying with \`yarn deploy --reset\`. Click the edit icon next to the borrow rate (inside **Rate Controls**) and set a new rate.
+🧪 Go try it out on the frontend after redeploying with \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`. Click the edit icon next to the borrow rate (inside **Rate Controls**) and set a new rate.
 
 ![BorrowRateAdjust](https://github.com/user-attachments/assets/7623ab64-19b8-43fb-adb5-5cf598098be9)
 
@@ -727,7 +727,7 @@ Whenever the rate is changed we need to "lock-in" all the interest accrued since
 
 ---
 
-🧪 Go try it out on the frontend! Re-deploy with \`yarn deploy --reset\` and go try to do the full deposit, mint/borrow, repay, and withdraw workflow.
+🧪 Go try it out on the frontend! Re-deploy with \`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\` and go try to do the full deposit, mint/borrow, repay, and withdraw workflow.
 
 ### 🥅 Goals:
 
@@ -873,7 +873,7 @@ Whenever the rate is changed we need to "lock-in" all the interest accrued since
 - Cover gas costs and provide a reasonable return
 - Maintain system solvency
 
-🧪 Re-deploy (\`yarn deploy --reset\`) and go test everything on the frontend.
+🧪 Re-deploy (\`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`) and go test everything on the frontend.
 - Crank up the Borrow Rate to 1000% or something crazy (this will help us get in a liquidatable position quickly)
 - Deposit collateral
 - Mint the maximum amount MyUSD (150% of collateral value), including added cents in order to get as close as possible.
@@ -906,7 +906,7 @@ Whenever the rate is changed we need to "lock-in" all the interest accrued since
 ### 🚀 Running the Simulation:
 
 1. 🟢 Make sure your local network is running (\`yarn chain\`)
-2. 🟢 Deploy your contracts (\`yarn deploy --reset\`) or at least set the borrow rate back to 0
+2. 🟢 Deploy your contracts (\`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`) or at least set the borrow rate back to 0
 3. 🟢 Run the simulation:
 \`\`\`sh
 yarn simulate
