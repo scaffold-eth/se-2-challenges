@@ -64,7 +64,7 @@ yarn deploy         # Deploy contracts to local network
 yarn start          # Start Next.js frontend at http://localhost:3000
 
 # Redeploy fresh (resets all contracts with new constructor params)
-yarn deploy --reset
+yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}
 
 # Testing
 yarn test           # Run all challenge tests
@@ -247,7 +247,7 @@ ${solidityFramework === "hardhat" ? `| \`snake_case\` | Hardhat deploy files (e.
 - Do not allow liquidation on healthy positions (ratio >= 120%)
 - Corn ownership must be transferred to the Lending contract in the deploy script
 - Always approve the Lending contract before calling \`repayCorn\` (ERC-20 \`transferFrom\` pattern)
-- Use \`yarn deploy --reset\` (not just \`yarn deploy\`) to get fresh contracts with correct constructor params
+- Use ${solidityFramework === "hardhat" ? `\`yarn deploy --reset\` (not just \`yarn deploy\`)` : `\`yarn deploy\``} to get fresh contracts with correct constructor params
 
 # Speedrun Ethereum AI-Guided mode
 
