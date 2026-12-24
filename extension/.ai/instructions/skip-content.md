@@ -19,6 +19,8 @@ Read `.ai/CHALLENGE.yaml` and find the current checkpoint by its ID.
 ### Step 2b: Resolve Framework-Specific Fields
 CHALLENGE.yaml `file:` and `test:` fields contain framework-specific values (e.g. `hardhat:` and `foundry:`). Detect which framework this project uses by checking which directory exists (`packages/hardhat/` vs `packages/foundry/`). Use the matching key for all `file:` and `test:` lookups throughout the skip flow.
 
+If the project uses Foundry, replace every `yarn deploy --reset` from CHALLENGE.yaml with `yarn deploy`: it always does a fresh deploy, and `--reset` fails there as an unknown argument.
+
 ### Step 3: Show the Solution
 Display the solution from `task.solution` with an explanation:
 
