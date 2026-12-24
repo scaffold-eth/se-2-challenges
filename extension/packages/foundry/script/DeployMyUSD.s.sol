@@ -9,6 +9,12 @@ import "../contracts/Oracle.sol";
 import "../contracts/RateController.sol";
 import "./DeployHelpers.s.sol";
 
+/**
+ * On localhost, the deployer is a test account that is already funded.
+ *
+ * To deploy to a live network (e.g. `yarn deploy --network sepolia`), create a deployer account
+ * with `yarn generate`, fund it, and check its balance with `yarn account`.
+ */
 contract DeployMyUSD is ScaffoldETHDeploy {
     // Default ETH price (~$2000 USD scaled to 18 decimals).
     // Note: Hardhat deploy fetches real ETH price from Uniswap via fetchPriceFromUniswap().
