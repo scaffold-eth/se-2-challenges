@@ -38,7 +38,7 @@ yarn start
 
 > _Note: the UI in screenshots may differ slightly from the current version._
 
-> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.
+> 👩‍💻 Rerun \`yarn deploy\` whenever you want to deploy contract changes to the frontend. ${solidityFramework === "hardhat" ? `Run \`yarn deploy --reset\` for a completely fresh deploy, even when contracts are unchanged.` : `Every \`yarn deploy\` is a completely fresh deploy, even when contracts are unchanged.`}
 
 ---
 
@@ -162,7 +162,7 @@ function getLiquidity(address lp) public view returns (uint256 lpLiquidity) {
 
 ${solidityFramework === "hardhat" ? `🧩 Go uncomment the line in \`packages/hardhat/deploy/00_deploy_dex.ts\` that sends 10 BAL to your frontend address (and make sure you paste in your actual frontend address).` : `🧩 Go uncomment the line in \`packages/foundry/script/DeployDEX.s.sol\` that sends 10 BAL to your frontend address (and make sure you paste in your actual frontend address).`}
 
-🔁 Now redeploy (\`yarn deploy --reset\`) and visit \`http://localhost:3000/dex\` and use the \`Balloons\` contract to call \`approve()\` with:
+🔁 Now redeploy (\`yarn deploy${solidityFramework === "hardhat" ? " --reset" : ""}\`) and visit \`http://localhost:3000/dex\` and use the \`Balloons\` contract to call \`approve()\` with:
   - spender = DEX address
   - amount = some $BAL (e.g. 5)
 ![balloons-dex-tab](https://github.com/scaffold-eth/se-2-challenges/assets/55535804/710f5c9a-d898-4012-9014-4c46f1de015f)
