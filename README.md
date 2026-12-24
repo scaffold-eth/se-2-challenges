@@ -26,7 +26,7 @@ Before you begin, you need to install the following tools:
 Then download the challenge to your computer and install dependencies by running:
 
 ```sh
-npx create-eth@3.0.1 -e challenge-dice-game challenge-dice-game
+npx create-eth@3.0.2 -e challenge-dice-game challenge-dice-game
 ```
 
 > When prompted, choose your preferred Solidity framework: **Hardhat** or **Foundry**.
